@@ -1,4 +1,4 @@
-import '../../../core/usecase/usecase.dart';
+import '../../../../core/usecase/usecase.dart';
 import '../entities/character.dart';
 import '../repositories/character_repository.dart';
 
