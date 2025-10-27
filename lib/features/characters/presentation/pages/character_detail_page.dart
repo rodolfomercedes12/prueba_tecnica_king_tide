@@ -3,6 +3,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import '../../domain/entities/character.dart';
 import '../store/character_store.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class CharacterDetailPage extends StatefulWidget {
   final Character character;
@@ -22,7 +23,6 @@ class _CharacterDetailPageState extends State<CharacterDetailPage> {
   @override
   void initState() {
     super.initState();
-    widget.store.fetchOmdb("Futurama");
   }
 
   @override
@@ -38,9 +38,10 @@ class _CharacterDetailPageState extends State<CharacterDetailPage> {
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
                 c.name,
-                style: const TextStyle(
+                style: GoogleFonts.lato(
                   fontWeight: FontWeight.bold,
-                  shadows: [
+                  fontSize: 20,
+                  shadows: const [
                     Shadow(color: Colors.black54, blurRadius: 6),
                   ],
                 ),
@@ -52,7 +53,7 @@ class _CharacterDetailPageState extends State<CharacterDetailPage> {
                     tag: c.name,
                     child: CachedNetworkImage(
                       imageUrl: c.image,
-                      fit: BoxFit.cover,
+                      fit: BoxFit.contain,
                       errorWidget: (_, __, ___) => Container(
                         color: Colors.grey.shade300,
                         child: const Icon(Icons.error, color: Colors.redAccent),
@@ -81,74 +82,67 @@ class _CharacterDetailPageState extends State<CharacterDetailPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Species
                   Text(
-                    "Species: ${c.species}",
-                    style: const TextStyle(fontSize: 16),
+                    "Species:",
+                    style: GoogleFonts.lato(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
                   ),
-                  const SizedBox(height: 6),
-                  Text("Gender: ${c.gender}",
-                      style: const TextStyle(fontSize: 16)),
+                  const SizedBox(height: 4),
+                  Text(
+                    c.species,
+                    style: GoogleFonts.lato(
+                      fontWeight: FontWeight.normal,
+                      color: Colors.grey[700],
+                      fontSize: 16,
+                    ),
+                  ),
                   const SizedBox(height: 12),
+
+                  // Gender
+                  Text(
+                    "Gender:",
+                    style: GoogleFonts.lato(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    c.gender,
+                    style: GoogleFonts.lato(
+                      fontWeight: FontWeight.normal,
+                      color: Colors.grey[700],
+                      fontSize: 16,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Sayings
                   Text(
                     "Sayings (${c.sayings.length}):",
-                    style: const TextStyle(
-                      fontSize: 16,
+                    style: GoogleFonts.lato(
                       fontWeight: FontWeight.bold,
+                      fontSize: 16,
                     ),
                   ),
                   const SizedBox(height: 6),
-                  for (var e in c.sayings)
-                    Text("• $e", style: TextStyle(color: Colors.grey.shade800)),
-                  const SizedBox(height: 20),
-                  const Divider(),
-                  const SizedBox(height: 16),
-                  const Text(
-                    "Series Information",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ...c.sayings.map(
+                    (e) => Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Text(
+                        "• $e",
+                        style: GoogleFonts.lato(
+                          fontWeight: FontWeight.normal,
+                          color: Colors.grey,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 10),
-                  Observer(builder: (_) {
-                    final om = widget.store.omdbInfo;
-                    if (om == null) {
-                      return const Center(
-                        child: Padding(
-                          padding: EdgeInsets.all(16.0),
-                          child: CircularProgressIndicator(),
-                        ),
-                      );
-                    }
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "${om.title} (${om.year})",
-                          style: const TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w600),
-                        ),
-                        const SizedBox(height: 8),
-                        if (om.poster.isNotEmpty)
-                          Center(
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: CachedNetworkImage(
-                                imageUrl: om.poster,
-                                height: 250,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-                        const SizedBox(height: 12),
-                        Text(
-                          om.plot,
-                          style: TextStyle(
-                            color: Colors.grey.shade700,
-                            fontSize: 15,
-                            height: 1.4,
-                          ),
-                        ),
-                      ],
-                    );
-                  }),
+                  const SizedBox(height: 20),
                 ],
               ),
             ),

@@ -81,14 +81,6 @@ mixin _$CharacterStore on _CharacterStoreBase, Store {
     return _$fetchCharactersAsyncAction.run(() => super.fetchCharacters());
   }
 
-  late final _$fetchOmdbAsyncAction =
-      AsyncAction('_CharacterStoreBase.fetchOmdb', context: context);
-
-  @override
-  Future<void> fetchOmdb(String title) {
-    return _$fetchOmdbAsyncAction.run(() => super.fetchOmdb(title));
-  }
-
   @override
   String toString() {
     return '''

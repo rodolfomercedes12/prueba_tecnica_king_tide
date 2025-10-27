@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'features/characters/presentation/store/character_store.dart';
+import 'features/movies/presentation/pages/movie_page.dart';
 import 'injection_container.dart' as di;
 import 'features/characters/presentation/pages/character_list_page.dart';
 import 'features/characters/presentation/pages/character_detail_page.dart';
@@ -21,7 +22,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Futurama Explorer',
+      title: 'Futurama & Movies Explorer',
       theme: ThemeData(
         useMaterial3: true,
         colorSchemeSeed: Colors.indigo,
@@ -37,7 +38,7 @@ class MyApp extends StatelessWidget {
               ModalRoute.of(context)!.settings.arguments as Character;
           return CharacterDetailPage(character: character, store: store);
         },
-       
+        '/movies': (_) => const MoviePage(),
       },
     );
   }
