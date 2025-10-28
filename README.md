@@ -37,7 +37,7 @@ Incluye pantallas de detalle con fuente personalizada.
   - Animación en los Cards.
 
 
-  - **Sección Movies**
+- **Sección Movies**
   - Listado de películas obtenidas desde la API pública OMDb.
 
   - Búsqueda en tiempo real por título.
