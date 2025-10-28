@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import '../store/character_store.dart';
@@ -78,10 +79,9 @@ class _CharacterListPageState extends State<CharacterListPage> {
             Theme(
               data: Theme.of(context).copyWith(
                 popupMenuTheme: PopupMenuThemeData(
-                  color: Colors.black, 
+                  color: Colors.black,
                   shape: RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.circular(12), 
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
               ),
@@ -102,7 +102,7 @@ class _CharacterListPageState extends State<CharacterListPage> {
                       'All',
                       style: GoogleFonts.lato(
                         fontSize: 16,
-                        color: Colors.white, 
+                        color: Colors.white,
                       ),
                     ),
                   ),
@@ -171,7 +171,9 @@ class _CharacterListPageState extends State<CharacterListPage> {
                           itemCount: filteredCharacters.length,
                           itemBuilder: (context, index) {
                             final c = filteredCharacters[index];
-                            return CharacterCard(character: c);
+                            return FadeInLeft(
+                                duration: Duration(milliseconds: 200 * index),
+                                child: CharacterCard(character: c));
                           },
                         ),
                 ),
